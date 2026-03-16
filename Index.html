@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destination Cafe — Best Cafe in KPHB</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #F5C518;
+    --yellow-dark: #D4A800;
+    --yellow-light: #FFF3B0;
+    --black: #0C0C0C;
+    --dark: #141414;
+    --dark2: #1E1E1E;
+    --gray: #8A8A8A;
+    --white: #F5F0E8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(12,12,12,0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(245,197,24,0.15);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--yellow);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+  .nav-cta {
+    background: var(--yellow); color: var(--black);
+    padding: 0.55rem 1.4rem; border-radius: 2px;
+    font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--yellow-dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1600&q=80');
+    background-size: cover; background-position: center;
+    filter: brightness(0.25);
+  }
+  .hero-noise {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(245,197,24,0.12);
+    border: 1px solid rgba(245,197,24,0.3);
+    color: var(--yellow);
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 2px;
+    width: fit-content; margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease forwards;
+  }
+  .hero-tag::before { content: '✦'; font-size: 0.6rem; }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 10rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-title .accent { color: var(--yellow); }
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: var(--gray);
+    margin-top: 1rem;
+    max-width: 460px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; margin-top: 2.5rem;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .btn-primary {
+    background: var(--yellow); color: var(--black);
+    padding: 0.8rem 2rem; border-radius: 2px;
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.2s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--yellow-dark); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    padding: 0.8rem 2rem; border-radius: 2px;
+    font-size: 0.85rem; font-weight: 400;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.2s;
+    border: 1px solid rgba(245,240,232,0.25);
+  }
+  .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; color: var(--yellow);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gray);
+    margin-top: 0.3rem;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--gray); font-size: 0.7rem; letter-spacing: 0.14em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll::after {
+    content: ''; width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--yellow), transparent);
+  }
+
+  /* SECTION COMMON */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--yellow); margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::before { content: ''; width: 30px; height: 1px; background: var(--yellow); }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1; color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  /* ABOUT */
+  .about {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center;
+    background: var(--dark);
+    padding: 6rem 4rem;
+  }
+  .about-image-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 220px 220px;
+    gap: 12px;
+    position: relative;
+  }
+  .about-image-grid img {
+    width: 100%; height: 100%;
+    object-fit: cover; border-radius: 4px;
+    filter: brightness(0.85) saturate(0.9);
+    transition: filter 0.3s;
+  }
+  .about-image-grid img:hover { filter: brightness(1) saturate(1); }
+  .about-image-grid .img-large {
+    grid-row: span 2; height: 100%;
+  }
+  .about-image-grid .img-badge {
+    position: absolute; bottom: -18px; left: 30px;
+    background: var(--yellow); color: var(--black);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem; letter-spacing: 0.1em;
+    padding: 0.7rem 1.2rem; border-radius: 2px;
+  }
+  .about-text p {
+    color: var(--gray); line-height: 1.8; font-size: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    margin-top: 2rem;
+  }
+  .feat-item {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    padding: 1rem; background: var(--dark2);
+    border-radius: 4px; border-left: 2px solid var(--yellow);
+  }
+  .feat-icon { font-size: 1.2rem; flex-shrink: 0; }
+  .feat-text { font-size: 0.85rem; color: var(--gray); line-height: 1.5; }
+  .feat-text strong { color: var(--white); font-weight: 500; display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
+
+  /* MENU */
+  .menu-section { background: var(--black); }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    margin-top: 3rem;
+    border: 1.5px solid var(--dark2);
+    border-radius: 6px; overflow: hidden;
+  }
+  .menu-card {
+    background: var(--dark);
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s;
+    cursor: default;
+  }
+  .menu-card:hover { transform: scale(1.01); z-index: 2; }
+  .menu-card-img {
+    width: 100%; height: 200px; object-fit: cover;
+    filter: brightness(0.8);
+    transition: filter 0.3s, transform 0.4s;
+  }
+  .menu-card:hover .menu-card-img { filter: brightness(1); transform: scale(1.04); }
+  .menu-card-body { padding: 1.2rem 1.4rem; }
+  .menu-card-cat {
+    font-size: 0.65rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--yellow);
+    margin-bottom: 0.4rem;
+  }
+  .menu-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--white); margin-bottom: 0.5rem;
+  }
+  .menu-card-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.6; }
+  .menu-card-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; color: var(--yellow);
+    margin-top: 0.8rem;
+  }
+  .menu-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--yellow); color: var(--black);
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 2px;
+  }
+
+  /* VIBE / GALLERY */
+  .vibe-section {
+    background: var(--dark);
+    padding: 6rem 4rem;
+  }
+  .vibe-intro {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+  .vibe-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 1.1rem;
+    color: var(--gray); max-width: 350px; line-height: 1.7;
+  }
+  .gallery-strip {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 2fr;
+    grid-template-rows: 280px;
+    gap: 10px;
+  }
+  .gallery-strip img {
+    width: 100%; height: 100%;
+    object-fit: cover; border-radius: 4px;
+    filter: saturate(0.8) brightness(0.85);
+    transition: filter 0.35s, transform 0.35s;
+  }
+  .gallery-strip img:hover { filter: saturate(1.1) brightness(1); transform: scale(1.02); }
+  .gallery-strip .g-tall {
+    grid-row: span 1;
+  }
+
+  /* REVIEW TICKER */
+  .review-ticker {
+    background: var(--yellow);
+    overflow: hidden; padding: 0.9rem 0;
+  }
+  .ticker-track {
+    display: flex; gap: 3rem;
+    animation: ticker 28s linear infinite;
+    width: max-content;
+    align-items: center;
+  }
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; letter-spacing: 0.06em;
+    color: var(--black); white-space: nowrap;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .ticker-item::after { content: '✦'; font-size: 0.8rem; }
+
+  /* EXPERIENCE */
+  .exp-section { background: var(--black); padding: 6rem 4rem; }
+  .exp-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    margin-top: 3rem;
+  }
+  .exp-card {
+    background: var(--dark2); padding: 2.5rem 2rem;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.25s, background 0.25s;
+    position: relative;
+  }
+  .exp-card:hover { border-color: var(--yellow); background: var(--dark); }
+  .exp-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem; color: rgba(245,197,24,0.15);
+    line-height: 1; margin-bottom: 0.5rem;
+    transition: color 0.25s;
+  }
+  .exp-card:hover .exp-num { color: rgba(245,197,24,0.35); }
+  .exp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+  .exp-desc { font-size: 0.85rem; color: var(--gray); line-height: 1.7; }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--dark);
+    padding: 6rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+  }
+  .contact-info-row {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .ci-icon {
+    width: 40px; height: 40px;
+    background: rgba(245,197,24,0.1);
+    border: 1px solid rgba(245,197,24,0.25);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .ci-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.3rem; }
+  .ci-value { font-size: 0.95rem; color: var(--white); line-height: 1.5; }
+  .ci-value a { color: var(--yellow); text-decoration: none; }
+  .contact-map iframe {
+    width: 100%; height: 380px; border: none;
+    border-radius: 6px; filter: grayscale(0.8) brightness(0.7);
+  }
+  .order-buttons {
+    display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;
+  }
+  .order-btn {
+    padding: 0.7rem 1.5rem; border-radius: 2px;
+    font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none; border: 1px solid rgba(245,197,24,0.4);
+    color: var(--yellow); transition: all 0.2s;
+  }
+  .order-btn:hover { background: var(--yellow); color: var(--black); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 3rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; color: var(--yellow);
+    letter-spacing: 0.08em;
+  }
+  .footer-copy { font-size: 0.78rem; color: var(--gray); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.78rem; color: var(--gray); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--yellow); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section, .about, .contact-section, .vibe-section, .exp-section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-stats { gap: 2rem; }
+    .about, .contact-section { grid-template-columns: 1fr; }
+    .gallery-strip { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-strip img { height: 180px; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .about-image-grid { grid-template-rows: 180px 180px; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>Destination</span> Cafe</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#vibe">Vibe</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Visit</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Find Us</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <div style="position:relative;z-index:1;">
+    <div class="hero-tag">Best Cafe in KPHB, Hyderabad</div>
+    <h1 class="hero-title">Your Next<br><span class="accent">Destination</span><br>Awaits</h1>
+    <p class="hero-subtitle">Good food, good vibes, and a cozy corner in Kukatpally where every table is a city in Europe.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#menu">Explore Menu</a>
+      <a class="btn-outline" href="#contact">Get Directions</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4.4★</div>
+        <div class="stat-label">Avg Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">1400+</div>
+        <div class="stat-label">Happy Guests</div>
+      </div>
+      <div>
+        <div class="stat-num">11–10</div>
+        <div class="stat-label">Open Daily</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- REVIEW TICKER -->
+<div class="review-ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Hazelnut Frappe — Must Try</span>
+    <span class="ticker-item">Cozy Black & Yellow Interiors</span>
+    <span class="ticker-item">Board Games & Books</span>
+    <span class="ticker-item">English Breakfast All Day</span>
+    <span class="ticker-item">Affordable Prices</span>
+    <span class="ticker-item">Pizza · Burgers · Pasta</span>
+    <span class="ticker-item">Wi-Fi Enabled</span>
+    <span class="ticker-item">Celebration Zone</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="ticker-item">Hazelnut Frappe — Must Try</span>
+    <span class="ticker-item">Cozy Black & Yellow Interiors</span>
+    <span class="ticker-item">Board Games & Books</span>
+    <span class="ticker-item">English Breakfast All Day</span>
+    <span class="ticker-item">Affordable Prices</span>
+    <span class="ticker-item">Pizza · Burgers · Pasta</span>
+    <span class="ticker-item">Wi-Fi Enabled</span>
+    <span class="ticker-item">Celebration Zone</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-images-wrap" style="position:relative;">
+    <div class="about-image-grid">
+      <img class="img-large" src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=600&q=80" alt="Cafe interior ambience">
+      <img src="https://images.unsplash.com/photo-1504753793650-d4a2b783c15e?w=600&q=80" alt="Coffee drinks">
+      <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600&q=80" alt="Burgers">
+    </div>
+    <div class="about-image-grid" style="display:none;"></div>
+    <div class="img-badge" style="position:absolute;bottom:-18px;left:0;background:var(--yellow);color:var(--black);font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.1em;padding:0.6rem 1.1rem;border-radius:2px;">Since 2022 · KPHB, Hyderabad</div>
+  </div>
+  <div class="about-text">
+    <div class="section-label">Our Story</div>
+    <h2 class="section-title">A Hidden Gem in Kukatpally</h2>
+    <p>Destination Cafe is a cozy little haven tucked in the lanes of KPHB Phase 6. With a striking black and yellow interior and each table named after a European city, every visit feels like a mini getaway.</p>
+    <p>We serve international cuisine — from classic Italian pizzas to Mexican burgers and English breakfasts — all at wallet-friendly prices. The perfect spot to unwind, catch up with friends, or celebrate a special occasion.</p>
+    <div class="about-features">
+      <div class="feat-item">
+        <div class="feat-icon">🎮</div>
+        <div class="feat-text"><strong>Games & Fun</strong>Board games, books, puzzles & PS3 available</div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">📡</div>
+        <div class="feat-text"><strong>Free Wi-Fi</strong>Stay connected while you chill</div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">🎂</div>
+        <div class="feat-text"><strong>Celebrations</strong>Customisable zone for birthdays & parties</div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">📺</div>
+        <div class="feat-text"><strong>Movie Screen</strong>Cast your favourite content on the big screen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-label">What We Serve</div>
+  <h2 class="section-title">Our Favourites</h2>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Pizza">
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Mains</div>
+        <div class="menu-card-name">Trepeperona Pizza</div>
+        <div class="menu-card-desc">Capsicum, olives, fresh mozzarella & house tomato sauce on a crispy 8-inch base.</div>
+        <div class="menu-card-price">from ₹199</div>
+      </div>
+      <div class="menu-badge">Popular</div>
+    </div>
+    <div class="menu-card">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600&q=80" alt="Burger">
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Burgers</div>
+        <div class="menu-card-name">Mexican Cheese Burger</div>
+        <div class="menu-card-desc">Spicy jalapeños, cheddar, crispy chicken & chipotle mayo in a toasted brioche bun.</div>
+        <div class="menu-card-price">₹179</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&q=80" alt="Pasta">
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Pasta</div>
+        <div class="menu-card-name">Mediterranean Pink Pasta</div>
+        <div class="menu-card-desc">Creamy blush sauce with fresh vegetables, herbs, and your choice of chicken or paneer.</div>
+        <div class="menu-card-price">₹219</div>
+      </div>
+      <div class="menu-badge">Chef's Pick</div>
+    </div>
+    <div class="menu-card">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&q=80" alt="Cold Coffee">
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Beverages</div>
+        <div class="menu-card-name">Hazelnut Frappe</div>
+        <div class="menu-card-desc">Rich cold coffee blended with hazelnut syrup and topped with froth. A signature must-try.</div>
+        <div class="menu-card-price">₹149</div>
+      </div>
+      <div class="menu-badge">Must Try</div>
+    </div>
+    <div class="menu-card">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=600&q=80" alt="Wings">
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Starters</div>
+        <div class="menu-card-name">Peri Peri Chicken Wings</div>
+        <div class="menu-card-desc">Crispy wings tossed in our house-made peri peri sauce. Great with a cold drink.</div>
+        <div class="menu-card-price">₹249</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" alt="English Breakfast">
+      <div class="menu-card-body">
+        <div class="menu-card-cat">All-Day Breakfast</div>
+        <div class="menu-card-name">English Breakfast</div>
+        <div class="menu-card-desc">Eggs your way, grilled sausages, beans, toast — a classic all-day British plate.</div>
+        <div class="menu-card-price">₹249</div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2.5rem;">
+    <a class="btn-outline" href="https://www.zomato.com/hyderabad/destination-cafe-kukatpally/menu" target="_blank">View Full Menu on Zomato</a>
+  </div>
+</section>
+
+<!-- VIBE / GALLERY -->
+<section class="vibe-section" id="vibe">
+  <div class="vibe-intro">
+    <div>
+      <div class="section-label">Gallery</div>
+      <h2 class="section-title">Feel the Vibe</h2>
+    </div>
+    <p class="vibe-quote">"Walked in on a rainy evening — and I'm so glad I did. The warmth of this place stayed with me."</p>
+  </div>
+  <div class="gallery-strip">
+    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="Cafe atmosphere">
+    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&q=80" alt="Coffee">
+    <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=600&q=80" alt="Cozy interiors">
+    <img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=800&q=80" alt="Food plating">
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-section" id="experience">
+  <div class="section-label">Why Visit</div>
+  <h2 class="section-title">The Experience</h2>
+  <div class="exp-grid">
+    <div class="exp-card">
+      <div class="exp-num">01</div>
+      <div class="exp-title">Travel-Themed Interiors</div>
+      <div class="exp-desc">Every table is named after a European city — Paris, Rome, Barcelona. Dine in style and feel the wanderlust without leaving Hyderabad.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-num">02</div>
+      <div class="exp-title">Games, Books & More</div>
+      <div class="exp-desc">A curated collection of board games, chess sets, puzzles, and books. Plus PS3 gaming for a truly different cafe experience.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-num">03</div>
+      <div class="exp-title">Budget-Friendly Bites</div>
+      <div class="exp-desc">Wholesome combos starting at ₹349, with a wide menu covering international flavours without burning a hole in your pocket.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-num">04</div>
+      <div class="exp-title">Celebrations & Events</div>
+      <div class="exp-desc">A dedicated celebration zone for birthdays, small gatherings and parties. Customisable decor and a screen to cast anything you want.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-num">05</div>
+      <div class="exp-title">All-Day Menu</div>
+      <div class="exp-desc">English breakfast all day long, plus pizzas, pastas, sandwiches, milkshakes and specialty coffees — something for every mood.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-num">06</div>
+      <div class="exp-title">Order & Deliver</div>
+      <div class="exp-desc">Can't visit today? Order online via Swiggy or Zomato and get Destination Cafe's flavours delivered right to your doorstep.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div>
+    <div class="section-label">Find Us</div>
+    <h2 class="section-title">Visit Us Today</h2>
+    <div class="contact-info-row">
+      <div class="ci-icon">📍</div>
+      <div>
+        <div class="ci-label">Address</div>
+        <div class="ci-value">574, KPHB 6th Phase Rd, K P H B Phase 6,<br>Kukatpally, Hyderabad, Telangana 500085<br><small style="color:var(--gray);font-size:0.8rem;">Near Forum Mall · Opposite Manjeera Mall</small></div>
+      </div>
+    </div>
+    <div class="contact-info-row">
+      <div class="ci-icon">📞</div>
+      <div>
+        <div class="ci-label">Phone</div>
+        <div class="ci-value"><a href="tel:+919866686646">+91 98666 86646</a></div>
+      </div>
+    </div>
+    <div class="contact-info-row">
+      <div class="ci-icon">🕐</div>
+      <div>
+        <div class="ci-label">Hours</div>
+        <div class="ci-value">Monday – Sunday<br>11:00 AM – 10:00 PM</div>
+      </div>
+    </div>
+    <div class="contact-info-row">
+      <div class="ci-icon">⭐</div>
+      <div>
+        <div class="ci-label">Rating</div>
+        <div class="ci-value">4.4 / 5 &nbsp;·&nbsp; 1,400+ reviews on Google</div>
+      </div>
+    </div>
+    <div class="order-buttons">
+      <a class="order-btn" href="https://www.swiggy.com/city/hyderabad/destination-cafe-kukatpally-rest428147" target="_blank">Order on Swiggy</a>
+      <a class="order-btn" href="https://www.zomato.com/hyderabad/destination-cafe-kukatpally" target="_blank">Order on Zomato</a>
+    </div>
+  </div>
+  <div class="contact-map">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.2!2d78.3884133!3d17.4868846!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb91f3b1a53be7%3A0x8c43c960005f0359!2sDestination%20Cafe%20-%20Best%20Cafe%20in%20KPHB!5e0!3m2!1sen!2sin!4v1710600000000"
+      allowfullscreen loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Destination Cafe location map">
+    </iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Destination Cafe</div>
+  <div class="footer-copy">© 2025 Destination Cafe, KPHB Hyderabad. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="https://www.zomato.com/hyderabad/destination-cafe-kukatpally" target="_blank">Zomato</a>
+    <a href="https://www.swiggy.com/city/hyderabad/destination-cafe-kukatpally-rest428147" target="_blank">Swiggy</a>
+    <a href="https://maps.app.goo.gl/ZVnKpXzyZbDNCZEM9" target="_blank">Google Maps</a>
+  </div>
+</footer>
+
+</body>
+</html>
